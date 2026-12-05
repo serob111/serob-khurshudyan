@@ -1,223 +1,115 @@
 export const profile = {
   name: "Serob Khurshudyan",
   title: "Senior Full-Stack Engineer",
-  tagline: "Backend & AI Applications",
   location: "Armenia",
+  timezone: "UTC+4",
   email: "serobkhurshudyan111@gmail.com",
   phone: "+374 94 998 222",
   linkedin: "https://www.linkedin.com/in/serob-khurshudyan/",
   github: "https://github.com/serob111/",
-};
-
-export const about =
-  "Senior Full-Stack Engineer with 6+ years of experience building SaaS platforms, marketplaces, and AI-powered applications. Strong backend expertise in Node.js, NestJS, TypeScript, PostgreSQL, API design, payments, and asynchronous processing. Delivers React and Next.js applications, RAG pipelines, and vector search, with ownership across system design, integrations, testing, deployment, and production reliability.";
-
-export const techStack = [
-  {
-    label: "Languages",
-    items: ["TypeScript", "JavaScript (ES6+)", "SQL", "HTML5", "CSS3"],
-  },
-  {
-    label: "Backend & Architecture",
-    items: [
-      "Node.js",
-      "NestJS",
-      "Express.js",
-      "REST APIs",
-      "Webhooks",
-      "Auth & Authorization",
-      "Multi-Tenant Systems",
-      "Async Processing",
-    ],
-  },
-  {
-    label: "Databases & Queues",
-    items: [
-      "PostgreSQL",
-      "MySQL",
-      "Supabase",
-      "Prisma ORM",
-      "Redis",
-      "BullMQ",
-      "Query Optimization",
-      "Row Level Security (RLS)",
-    ],
-  },
-  {
-    label: "Frontend & Real-Time",
-    items: [
-      "React",
-      "Next.js App Router",
-      "React Server Components",
-      "SSR",
-      "SEO",
-      "Redux",
-      "React Query",
-      "Context API",
-      "Tailwind CSS",
-      "i18next",
-      "WebSockets",
-    ],
-  },
-  {
-    label: "AI & Search",
-    items: [
-      "Claude API",
-      "OpenAI API",
-      "RAG",
-      "Embeddings",
-      "Vector Search",
-      "Semantic Retrieval",
-      "AI Provider Abstraction",
-      "AI Usage Tracking",
-    ],
-  },
-  {
-    label: "Payments & Integrations",
-    items: [
-      "Stripe",
-      "Chargebee",
-      "Subscription Billing",
-      "Idempotent Webhooks",
-      "3D Secure",
-      "Dunning",
-      "Persona",
-      "DocuSeal",
-      "Twilio Lookup",
-      "Slack API",
-    ],
-  },
-  {
-    label: "Cloud & Delivery",
-    items: [
-      "AWS",
-      "Docker",
-      "Linux",
-      "Nginx",
-      "Git / GitHub",
-      "CI/CD",
-      "Jenkins",
-      "Firebase",
-      "Supabase Auth & Storage",
-    ],
-  },
-  {
-    label: "Testing & Engineering",
-    items: [
-      "Jest",
-      "Vitest",
-      "Playwright",
-      "Structured Logging",
-      "Production Debugging",
-      "Performance Optimization",
-      "Code Review",
-    ],
-  },
-];
-
-export type Experience = {
-  role: string;
-  org: string;
-  note?: string;
-  employment: string;
-  period: string;
-  bullets: string[];
-  tags: string[];
-};
-
-export const experience: Experience[] = [
-  {
-    role: "Full-Stack Developer",
-    org: "FelixSells.ai LLC",
-    note: "via Toptal",
-    employment: "Contract",
-    period: "2026 – Present",
-    bullets: [
-      "Built a real estate platform with Next.js, TypeScript, Node.js, and Supabase, including multi-step seller onboarding, transaction workflows, pricing reports, and property uploads.",
-      "Designed PostgreSQL data models for users, sellers, listings, transactions, and workflow events; applied Row Level Security to protect application data.",
-      "Integrated Stripe activation payments and idempotent webhook processing, Persona identity verification, DocuSeal e-signatures, Twilio Lookup, and Slack notifications.",
-      "Built RAG and vector retrieval pipelines for property and transaction context, with AI provider abstraction and usage tracking.",
-      "Implemented Next.js App Router, React Server Components, SSR, and React Query to improve data fetching, performance, and SEO.",
-    ],
-    tags: ["Next.js", "TypeScript", "Node.js", "Supabase", "PostgreSQL", "Stripe", "Persona", "RAG"],
-  },
-  {
-    role: "Senior Full-Stack Engineer",
-    org: "AppsGeyser",
-    employment: "Full-time",
-    period: "2024 – Present",
-    bullets: [
-      "Developed SaaS features across Node.js, TypeScript, React, Next.js, MySQL, and Redis, including backend APIs and third-party billing integrations.",
-      "Built and maintained Stripe and Chargebee subscription workflows covering purchases, recurring renewals, payment-state synchronization, and premium access.",
-      "Implemented Redis and BullMQ queues for asynchronous and long-running operations outside request-response flows.",
-      "Investigated failed payments, 3D Secure authentication, off-session renewals, and subscription lifecycle issues; improved retry and dunning workflows.",
-      "Diagnosed production incidents across Node.js services, Nginx, MySQL replication, queues, and external APIs; optimized queries and refactored legacy backend components.",
-    ],
-    tags: ["Node.js", "TypeScript", "Stripe", "Chargebee", "Redis", "BullMQ", "MySQL"],
-  },
-  {
-    role: "Senior Front-End Developer",
-    org: "SDH-IT (Software Development Hub)",
-    employment: "Contract",
-    period: "2025 – 2026",
-    bullets: [
-      "Built a pharmacy aggregation platform with React and TypeScript, including medication search, pharmacy listings, pricing, and availability workflows.",
-      "Integrated backend APIs and built real-time inventory and pricing tables, filters, sorting, and pagination without full-page reloads.",
-      "Optimized rendering on data-heavy screens and managed shared application state with Context API and reusable component boundaries.",
-      "Automated build, test, and deployment workflows with Jenkins CI/CD; supported release validation and production troubleshooting.",
-    ],
-    tags: ["React", "TypeScript", "Context API", "Jenkins CI/CD"],
-  },
-  {
-    role: "Full-Stack Developer",
-    org: "Gauge Automotive",
-    employment: "Full-time",
-    period: "2023 – 2024",
-    bullets: [
-      "Developed an automotive marketplace and bidding platform using React, TypeScript, Node.js, Express.js, and Redux.",
-      "Built APIs for vehicle listings, auctions, bid submission, user activity, and dashboards; enforced server-side auction state and bid eligibility rules.",
-      "Implemented real-time bidding updates and synchronized vehicle, auction, bid, and user states between frontend and backend.",
-      "Refactored shared business logic and built responsive listing, search, bidding, and dashboard interfaces with validation and structured error handling.",
-    ],
-    tags: ["React", "TypeScript", "Node.js", "Express.js", "Redux"],
-  },
-  {
-    role: "Senior Frontend Developer",
-    org: "Metacade",
-    note: "Web3",
-    employment: "Contract",
-    period: "2022 – 2023",
-    bullets: [
-      "Delivered production features for a Web3 gaming platform using Next.js, React, TypeScript, and Tailwind CSS.",
-      "Built reusable UI components, multilingual experiences with i18next, and responsive interfaces from Figma designs.",
-      "Implemented loading, empty, and validation states; resolved cross-browser issues and separated presentation, shared utilities, and page-level business logic.",
-    ],
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "i18next"],
-  },
-  {
-    role: "Backend Engineer",
-    org: "Prof It",
-    employment: "Full-time",
-    period: "2020 – 2022",
-    bullets: [
-      "Delivered client projects from discovery through production, developing Node.js REST APIs with validation, error handling, and structured logging.",
-      "Designed Prisma data layers and MySQL schemas; optimized queries and integrated third-party APIs with authentication, rate limits, and retries.",
-      "Created Jest tests for business logic and refactored legacy code into modular architecture while supporting concurrent client projects.",
-    ],
-    tags: ["Node.js", "Prisma", "MySQL", "Jest"],
-  },
-];
-
-export const education = {
-  degree: "Bachelor's Degree in Finance",
-  school: "Armenian State University of Economics (ASUE)",
-  period: "Yerevan, Armenia",
+  toptalListing: "https://www.toptal.com/developers/openai/united-arab-emirates/dubai",
 };
 
 export const nav = [
-  { href: "#about", label: "About" },
-  { href: "#stack", label: "Stack" },
+  { href: "#work", label: "Work" },
+  { href: "#mobilio", label: "Mobilio" },
   { href: "#experience", label: "Experience" },
-  { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ];
+
+export type EventTone = "ok" | "warn" | "err" | "info" | "idle";
+
+/** Illustrative renewal-recovery flow shown in the hero console. */
+export const heroEvents: { name: string; meta: string; tone: EventTone }[] = [
+  { name: "customer.subscription.created", meta: "sub created", tone: "info" },
+  { name: "invoice.payment_failed", meta: "card declined", tone: "err" },
+  { name: "payment_intent.requires_action", meta: "3D Secure", tone: "warn" },
+  { name: "queue.renewal_retry", meta: "attempt 2 in 48h", tone: "idle" },
+  { name: "payment_intent.succeeded", meta: "$49.00", tone: "ok" },
+  { name: "invoice.paid", meta: "dunning closed", tone: "ok" },
+  { name: "rag.answer", meta: "4 sources, 410 ms", tone: "info" },
+];
+
+export const architecture = [
+  { mark: "$", color: "#635BFF", title: "Stripe and Chargebee", text: "Charges, 3D Secure, invoices" },
+  { mark: "API", color: "#E0234E", title: "Webhook API", text: "NestJS, idempotent handlers" },
+  { mark: "Q", color: "#D82C20", title: "Queues", text: "Redis and BullMQ, retries" },
+  { mark: "DB", color: "#336791", title: "PostgreSQL", text: "Ledger, row-level security" },
+  { mark: "AI", color: "#10A37F", title: "AI layer", text: "OpenAI and Claude, RAG" },
+];
+
+export const stats = [
+  { value: "1M+ users", label: "on the SaaS whose billing I run, with 10,000+ active subscriptions" },
+  { value: "10–15% fewer", label: "failed renewals after reworking 3D Secure, retries and dunning" },
+  { value: "20,000 jobs", label: "processed every day through Redis and BullMQ queues" },
+  { value: "Under 500 ms", label: "for SQL queries that used to take 2–3 seconds" },
+];
+
+export const cases = [
+  {
+    year: "2026",
+    title: "AI real estate platform, core built in three months",
+    org: "FelixSells.ai, contract through Toptal",
+    body: "An 18-step seller onboarding, transaction workflows and a RAG assistant over about 1,000 past deals that finds the right document, drafts the listing and estimates a price. Seven integrations including Stripe, Persona identity checks and DocuSeal e-signatures.",
+    stack: "Next.js, TypeScript, Supabase, PostgreSQL with row-level security, Claude API, Stripe, Persona, DocuSeal, Twilio, Slack",
+  },
+  {
+    year: "2024 to now",
+    title: "Subscription billing for 10,000+ subscribers",
+    org: "AppsGeyser, full-time",
+    body: "I own Stripe and Chargebee billing for a platform with over a million monthly users. Reworking 3D Secure, off-session renewals, retries and dunning cut failed renewals by roughly 10–15%. Heavy work moved to queues, and slow queries went from seconds to milliseconds.",
+    stack: "Node.js, TypeScript, React, Next.js, MySQL, Redis, BullMQ, Stripe, Chargebee, Nginx",
+  },
+  {
+    year: "2023 to 2024",
+    title: "Live auctions for about 5,000 vehicles",
+    org: "Gauge Automotive, full-time",
+    body: "A car marketplace with hundreds of auctions running at once. Real-time bid updates, auction state and bid eligibility enforced on the server, and dashboards for buyers and sellers.",
+    stack: "React, TypeScript, Redux, Node.js, Express, WebSockets",
+  },
+];
+
+export const workSteps = [
+  {
+    title: "A call and a written plan",
+    text: "We agree on scope, risks and a first milestone. You get the plan in writing within two days.",
+  },
+  {
+    title: "Small milestones you can test",
+    text: "Working features on staging every week, with short written updates instead of long meetings.",
+  },
+  {
+    title: "Launch and stay on it",
+    text: "Deploy, monitoring and production support, plus documentation your team can keep using.",
+  },
+];
+
+export const tools = [
+  "Node.js",
+  "NestJS",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "PostgreSQL",
+  "Supabase",
+  "Redis",
+  "BullMQ",
+  "Stripe",
+  "Chargebee",
+  "OpenAI",
+  "Claude",
+  "React Native",
+  "Docker",
+  "AWS",
+];
+
+export const experience = [
+  { org: "AppsGeyser", role: "Senior Full-Stack Engineer", period: "2024 to now" },
+  { org: "FelixSells.ai", role: "Full-Stack Developer through Toptal", period: "2026" },
+  { org: "SDH-IT", role: "Senior Front-End Developer", period: "2025 to 2026" },
+  { org: "Gauge Automotive", role: "Full-Stack Developer", period: "2023 to 2024" },
+  { org: "Metacade", role: "Senior Frontend Developer", period: "2022 to 2023" },
+  { org: "Prof It", role: "Backend Engineer", period: "2020 to 2022" },
+];
+
+export const education = "B.Sc. in Finance, Armenian State University of Economics";

@@ -1,93 +1,186 @@
 @import "tailwindcss";
 
 :root {
-  --color-bg: #09090b;
-  --color-bg-soft: #111113;
-  --color-surface: #131316;
-  --color-fg: #f4f4f5;
-  --color-muted: #9a9aa2;
-  --color-border: #232326;
-  --color-accent: #34d399;
-  --color-accent-soft: rgba(52, 211, 153, 0.12);
+  --canvas: #eef1f5;
+  --surface: #ffffff;
+  --ink: #0a1633;
+  --muted: #4d5872;
+  --line: #d6dce6;
+  --hover: #e6eaf1;
+  --accent: #2d4bff;
+  --gold: #e9c46a;
+  --navy: #0a1633;
+}
+
+/* Dark zones (hero) re-map the same tokens, so every utility inside follows. */
+.theme-dark {
+  --canvas: #0a1633;
+  --surface: #111d3f;
+  --ink: #f2f5fc;
+  --muted: #a7b3d1;
+  --line: #24315a;
+  --hover: #13204a;
 }
 
 @theme inline {
-  --color-bg: var(--color-bg);
-  --color-bg-soft: var(--color-bg-soft);
-  --color-surface: var(--color-surface);
-  --color-fg: var(--color-fg);
-  --color-muted: var(--color-muted);
-  --color-border: var(--color-border);
-  --color-accent: var(--color-accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --color-navy: var(--navy);
+  --font-sans: var(--font-bricolage);
+  --font-mono: var(--font-plex-mono);
 }
 
-::selection {
-  background: var(--color-accent);
-  color: #04120c;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-fg);
+  background: var(--canvas);
+  color: var(--ink);
 }
 
-.bg-grid {
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Headline lines rising from a mask */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.line-mask > span {
+  display: block;
+  animation: rise 1.1s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.fade-in {
+  animation: fade 1s ease-out both;
+}
+
+.blueprint {
   background-image:
-    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 30%, transparent 80%);
+    linear-gradient(rgba(124, 147, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 147, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000 30%, transparent 85%);
 }
 
-@keyframes fade-in-up {
+.flow-line {
+  animation: dash 9s linear infinite;
+}
+
+.packet {
+  animation: move 1.6s linear infinite;
+}
+
+.pulse {
+  animation: pulse 2.4s infinite;
+}
+
+.lift {
+  transition:
+    transform 0.35s cubic-bezier(0.19, 1, 0.22, 1),
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.award {
+  background:
+    linear-gradient(#0f1c42, #0f1c42) padding-box,
+    linear-gradient(120deg, #e9c46a, rgba(233, 196, 106, 0.15) 40%, rgba(124, 147, 255, 0.4) 70%, #e9c46a) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: 0 20px 60px -25px rgba(233, 196, 106, 0.45);
+  transition:
+    transform 0.35s cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 0.35s;
+}
+.award:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 70px -22px rgba(233, 196, 106, 0.65);
+}
+
+.event-row {
+  transition:
+    opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.9s cubic-bezier(0.19, 1, 0.22, 1),
+    filter 0.7s;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade {
   from {
     opacity: 0;
-    transform: translateY(14px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
-
-@keyframes fade-in {
-  from {
+@keyframes dash {
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+@keyframes move {
+  0% {
+    left: 0;
     opacity: 0;
   }
-  to {
+  10% {
     opacity: 1;
   }
-}
-
-@keyframes blink {
-  0%,
-  49% {
+  90% {
     opacity: 1;
   }
-  50%,
   100% {
+    left: 100%;
     opacity: 0;
   }
 }
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-fade-in {
-  animation: fade-in 0.9s ease-out both;
-}
-
-.animate-caret {
-  animation: blink 1s step-end infinite;
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(99, 91, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(99, 91, 255, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in-up,
-  .animate-fade-in,
-  .animate-caret {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

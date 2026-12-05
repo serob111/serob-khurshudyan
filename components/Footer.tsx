@@ -2,12 +2,12 @@ import { profile } from "@/lib/data";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-(--color-border) py-8">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-2 px-6 text-center text-xs text-(--color-muted) sm:flex-row sm:justify-between sm:text-left">
+    <footer className="bg-surface">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-3 px-6 pb-10 text-[15px] text-muted sm:px-10">
         <p>
           © {new Date().getFullYear()} {profile.name}
         </p>
-        <p className="font-mono">Built with Next.js &amp; Tailwind CSS</p>
+        <p>Built with Next.js</p>
       </div>
     </footer>
   );
